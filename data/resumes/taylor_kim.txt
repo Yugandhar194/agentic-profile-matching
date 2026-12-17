@@ -1,0 +1,1 @@
+Taylor Kim\nBackend Developer | 3 years experience\nSkills: Python, FastAPI, Django, PostgreSQL, Docker, AWS.\nDeveloped data services and automated testing pipelines.\n
