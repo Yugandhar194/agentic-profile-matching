@@ -1,0 +1,1 @@
+Sam Patel\nFull Stack Developer | 5 years experience\nSkills: Angular, Java, Spring Boot, SQL, Docker, AWS, PostgreSQL.\nDesigned enterprise APIs and containerized services.\n
