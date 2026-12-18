@@ -1,0 +1,4 @@
+Alex Morgan
+Frontend Engineer | 4 years experience
+Skills: React, JavaScript, TypeScript, HTML, CSS, Node.js, SQL, AWS.
+Built customer-facing dashboards and reusable component libraries.

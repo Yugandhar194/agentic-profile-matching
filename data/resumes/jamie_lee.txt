@@ -1,0 +1,4 @@
+Jamie Lee
+Software Engineer | 2 years experience
+Skills: React, JavaScript, Python, SQL, Docker.
+Built internal workflow tools and REST API integrations.
