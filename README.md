@@ -39,6 +39,13 @@ To regenerate the bundled demo PDFs:
 python tools/generate_demo_pdfs.py
 ```
 
+To generate Apple, Microsoft, Google, Amazon, and Uber job-description PDFs, fictional PDF resumes, and reranking/comparison/interview results:
+```powershell
+python tools/generate_org_demos.py
+```
+
+The organization demo creates `docs/organization_jds/` and `docs/ORGANIZATION_DEMO_RESULTS.md`. Each JD includes 2+, 3+, and 4+ experience tracks.
+
 A public repository contains personal and candidate data. Remove or replace resumes and other identifying information before publishing when the repository should not expose that data.
 
 ## Environment file — optional

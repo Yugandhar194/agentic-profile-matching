@@ -1,4 +1,6 @@
 import streamlit as st
+from pathlib import Path
+from pypdf import PdfReader
 from matching_agent import run_agent
 from src.resume_store import ResumeStore
 from src.requirements import extract_requirements
@@ -16,6 +18,16 @@ with st.sidebar:
         for f in uploaded: (d/f.name).write_bytes(f.getbuffer())
         st.success(f"Saved {len(uploaded)} resume(s).")
     st.info("Try the included sample resumes, or upload your own.")
+    org=st.selectbox("Organization JD demo",["Custom","Apple","Microsoft","Google","Amazon","Uber"])
+    experience_track=st.selectbox("Experience track",[2,3,4])
+    if st.button("Load organization JD") and org!="Custom":
+        jd_path=Path("docs/organization_jds") / f"{org}_Job_Description.pdf"
+        if jd_path.exists():
+            st.session_state.jd="\n".join(page.extract_text() or "" for page in PdfReader(str(jd_path)).pages)
+            st.session_state.minimum_track=float(experience_track)
+            st.success(f"Loaded {org} JD ({experience_track}+ years)")
+        else:
+            st.error("Organization JD PDFs have not been generated.")
     if st.button("Load sample resumes"):
         st.success("Sample resumes are included in data/resumes.")
 
@@ -37,6 +49,8 @@ for msg in st.session_state.history:
     with st.chat_message(msg["role"]): st.markdown(msg["content"])
 if st.button("Run / Re-rank candidates",type="primary"):
     req=extract_requirements(jd)
+    if "minimum_track" in st.session_state:
+        req["min_years"]=st.session_state.minimum_track
     candidates=ResumeStore().load_all()
     ranked=score_candidates(candidates,req)
     st.session_state.last={"requirements":req,"shortlist":ranked,"response":build_report(ranked,req)}
