@@ -60,7 +60,7 @@ if "last" in st.session_state:
     ranked=res.get("shortlist",[])
     if ranked:
         st.subheader("Ranked shortlist")
-        st.dataframe([{"Rank":i+1,"Candidate":c["name"],"Score":c["score"],"Experience":c["years_experience"],"Strengths":", ".join(c["strengths"]),"Gaps":", ".join(c["gaps"])} for i,c in enumerate(ranked)],use_container_width=True)
+        st.dataframe([{"Rank":i+1,"Candidate":c["name"],"ATS Score":c["score"],"Experience":c["years_experience"],"Strengths":", ".join(c["strengths"]),"Red Flags or Blockers":", ".join(c["gaps"])} for i,c in enumerate(ranked)],use_container_width=True)
         a,b=st.columns(2)
         with a:
             if st.button("Compare top 3"): st.json(compare_candidates(ranked[:3]))
