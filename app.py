@@ -20,8 +20,9 @@ with st.sidebar:
         st.success("Sample resumes are included in data/resumes.")
 
 if "history" not in st.session_state: st.session_state.history=[]
-if "jd" not in st.session_state: st.session_state.jd=""
-jd=st.text_area("Job description / requirements",value=st.session_state.jd,height=130,placeholder="Example: React developer, 3+ years, JavaScript and SQL required. AWS is nice to have.")
+if "jd" not in st.session_state:
+    st.session_state.jd="Full Stack Developer with 1.5+ years experience. Angular, ASP.NET Core, Spring Boot, REST APIs, SQL, PostgreSQL, Docker and Azure DevOps required; React, Next.js and Python are preferred."
+jd=st.text_area("Job description / requirements",value=st.session_state.jd,height=130,placeholder="Example: Full Stack Developer with Angular, ASP.NET Core, Spring Boot and SQL experience.")
 query=st.chat_input("Ask: Find React candidates with 3+ years, compare top 3, or refine requirements…")
 if query:
     st.session_state.history.append({"role":"user","content":query})

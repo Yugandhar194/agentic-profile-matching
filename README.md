@@ -32,7 +32,14 @@ pytest -q
 ```
 
 ## Resume data
-Sample TXT resumes are in `data/resumes/`. Upload PDF, DOCX or TXT files from the Streamlit sidebar. Do not commit real candidate personal data to a public repository.
+Sample TXT and generated PDF resumes are in `data/resumes/`. The project also includes `Yugandhar_Deshmukh_Resume.pdf` from the supplied personal resume. Upload PDF, DOCX or TXT files from the Streamlit sidebar.
+
+To regenerate the bundled demo PDFs:
+```powershell
+python tools/generate_demo_pdfs.py
+```
+
+A public repository contains personal and candidate data. Remove or replace resumes and other identifying information before publishing when the repository should not expose that data.
 
 ## Environment file — optional
 Copy `.env.example` to `.env` only if you later enable a hosted LLM provider. The current baseline uses deterministic local extraction and ranking and does not read API keys. Never commit `.env`; it is ignored by Git.

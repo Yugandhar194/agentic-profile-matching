@@ -3,4 +3,5 @@ streamlit>=1.36.0
 pypdf>=4.2.0
 python-docx>=1.1.0
 pytest>=8.0.0
+reportlab>=4.0.0
 # Optional hosted LLM integration can be added with langchain-openai and OPENAI_API_KEY.

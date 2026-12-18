@@ -1,6 +1,6 @@
 """Requirement extraction with a deterministic fallback; no API key required."""
 import re
-KNOWN=["React","Python","Java","Spring Boot","Angular","Node.js","SQL","Docker","AWS","Kubernetes","TypeScript","JavaScript","LangChain","LangGraph","FastAPI","Django","PostgreSQL","MongoDB"]
+KNOWN=["React","Python","Java","Spring Boot","Angular","ASP.NET Core","Next.js","Node.js","SQL","Docker","AWS","Azure","Azure DevOps","Kubernetes","C#","TypeScript","JavaScript","LangChain","LangGraph","FastAPI","Django","PostgreSQL","MongoDB","MySQL","REST APIs"]
 def extract_requirements(jd: str) -> dict:
     text=jd or ""
     low=text.lower()

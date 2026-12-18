@@ -15,7 +15,7 @@ def _read(path: Path) -> str:
         except Exception: return ""
     return ""
 def _candidate(path,text):
-    skills=["React","Python","Java","Spring Boot","Angular","Node.js","SQL","Docker","AWS","Kubernetes","TypeScript","JavaScript","LangChain","FastAPI","Django","PostgreSQL","MongoDB"]
+    skills=["React","Python","Java","Spring Boot","Angular","ASP.NET Core","Next.js","Node.js","SQL","Docker","AWS","Azure","Azure DevOps","Kubernetes","C#","TypeScript","JavaScript","LangChain","FastAPI","Django","PostgreSQL","MongoDB","MySQL","REST APIs"]
     years=re.findall(r"(\d+(?:\.\d+)?)\s*\+?\s*(?:years|yrs)",text.lower())
     return {"id":path.stem,"name":path.stem.replace("_"," ").title(),"file":str(path),
             "text":text,"skills":[s for s in skills if s.lower() in text.lower()],
